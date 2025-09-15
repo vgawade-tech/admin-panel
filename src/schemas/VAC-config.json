@@ -1,0 +1,31 @@
+{
+  "title": "VISA APPLICATION CENTER",
+  "type": "object",
+  "properties": {
+    "vac_type": {
+      "type": "string",
+      "title": "Type",
+      "enum": ["Embassy", "VAC Center"],
+      "x-ui": { "widget": "select", "placeholder": "Select Type" }
+    },
+    "address": {
+      "type": "string",
+      "title": "Address",
+      "x-ui": { "widget": "textarea", "placeholder": "Enter address" }
+    },
+    "service_countries": {
+      "type": "array",
+      "title": "Service Countries",
+      "items": {
+        "type": "string",
+        "enum": ["IN","US","SG","PH","AE","GB","CA","AU","DE","FR","JP","CN"] 
+     
+      },
+      "uniqueItems": true,
+      "x-ui": {
+        "widget": "multiselect",
+        "placeholder": "Select service countries"
+      }
+    }
+  }
+}

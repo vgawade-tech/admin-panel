@@ -1,0 +1,61 @@
+{
+  "title": "Visa Application Center",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "title": "VAC ID",
+      "x-ui": {
+        "widget": "text",
+        "placeholder": "Enter unique VAC ID",
+        "className": "w-full border rounded-md px-3 py-2"
+      }
+    },
+    "name": {
+      "type": "string",
+      "title": "VAC / Embassy Name",
+      "x-ui": {
+        "widget": "text",
+        "placeholder": "Enter VAC or Embassy name",
+        "className": "w-full border rounded-md px-3 py-2"
+      }
+    },
+    "type": {
+      "type": "string",
+      "title": "Type",
+      "enum": ["VAC", "Embassy"],
+      "x-ui": {
+        "widget": "select",
+        "className": "w-full border rounded-md px-3 py-2"
+      }
+    },
+    "address": {
+      "type": "object",
+      "title": "Address",
+      "properties": {
+        "line1": { "type": "string", "title": "Address Line 1" },
+        "line2": { "type": "string", "title": "Address Line 2" },
+        "line3": { "type": "string", "title": "Address Line 3" },
+        "city": { "type": "string", "title": "City" },
+        "state": { "type": "string", "title": "State" },
+        "pincode": { "type": "string", "title": "Pincode" },
+        "country": {
+          "type": "string",
+          "title": "Country",
+          "enum": ["IN", "SG", "PH", "DXB"],
+          "x-ui": { "widget": "select" }
+        }
+      }
+    },
+    "location": {
+      "type": "object",
+      "title": "Geo Location",
+      "properties": {
+        "lat": { "type": "string", "title": "Latitude" },
+        "lon": { "type": "string", "title": "Longitude" },
+        "mapUrl": { "type": "string", "title": "Google Map URL" }
+      }
+    }
+  },
+  "required": ["id", "name", "type", "address", "location"]
+}

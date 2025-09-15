@@ -1,0 +1,32 @@
+{
+  "title": "Document Config",
+  "type": "object",
+  "properties": {
+    "category": {
+      "type": "string",
+      "title": "Category",
+      "enum": ["Identity", "AddressProof", "TaxID"]
+    },
+    "generic_name": {
+      "type": "string",
+      "title": "Generic Document Name"
+    },
+    "local_name": {
+      "type": "string",
+      "title": "Local Document Name"
+    },
+    "country": {
+      "type": "string",
+      "title": "Country",
+      "enum": ["IN", "US", "UK"]
+    },
+    "tenant_override": {
+      "type": "boolean",
+      "title": "Tenant Override"
+    },
+    "is_accepted": {
+      "type": "boolean",
+      "title": "Accepted"
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "title": "System Profile",
+  "type": "object",
+  "properties": {
+    "organization_name": {
+      "type": "string",
+      "title": "Organization Name",
+      "minLength": 2,
+      "x-ui": {
+        "widget": "text",
+        "placeholder": "Enter organization name",
+        "className": "w-full border rounded-md p-2"
+      }
+    },
+    "admin_name": {
+      "type": "string",
+      "title": "Administrator Name",
+      "minLength": 2,
+      "x-ui": {
+        "widget": "text",
+        "placeholder": "Enter admin full name",
+        "className": "w-full border rounded-md p-2"
+      }
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "title": "Email Address",
+      "x-ui": {
+        "widget": "email",
+        "placeholder": "Enter email",
+        "className": "w-full border rounded-md p-2"
+      }
+    },
+    "phone_number": {
+      "type": "string",
+      "title": "Phone Number",
+      "pattern": "^[0-9+-]{8,15}$",
+      "x-ui": {
+        "widget": "tel",
+        "placeholder": "Enter phone number",
+        "className": "w-full border rounded-md p-2"
+      }
+    },
+    "domain_name": {
+      "type": "string",
+      "title": "Domain Name",
+      "x-ui": {
+        "widget": "text",
+        "placeholder": "e.g., app.mycompany.com",
+        "className": "w-full border rounded-md p-2"
+      }
+    },
+    "theme": {
+      "type": "string",
+      "title": "Theme",
+      "enum": ["Default", "Light", "Dark", "Custom"],
+      "x-ui": {
+        "widget": "select",
+        "className": "w-full border rounded-md p-2"
+      }
+    },
+    "logo_upload": {
+      "type": "string",
+      "title": "Upload Logo",
+      "x-ui": {
+        "widget": "file",
+        "accept": "image/*",
+        "className": "w-full border rounded-md p-2"
+      }
+    }
+  },
+  "required": ["organization_name", "admin_name", "email", "domain_name"]
+}

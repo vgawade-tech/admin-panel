@@ -1,0 +1,45 @@
+{
+  "title": "OIDC Config",
+  "type": "object",
+  "properties": {
+    "client_id": {
+      "type": "string",
+      "title": "Client ID",
+      "minLength": 3,
+      "x-ui": {
+        "widget": "text",
+        "placeholder": "Enter client ID",
+        "className": "w-full border rounded-md px-3 py-2"
+      }
+    },
+    "client_secret": {
+      "type": "string",
+      "title": "Client Secret",
+      "x-ui": {
+        "widget": "password",
+        "placeholder": "Enter client secret",
+        "className": "w-full border rounded-md px-3 py-2"
+      }
+    },
+    "discovery_url": {
+      "type": "string",
+      "title": "Discovery URL",
+      "format": "uri",
+      "x-ui": {
+        "widget": "url",
+        "placeholder": "https://example.com/.well-known/openid-configuration",
+        "className": "w-full border rounded-md px-3 py-2"
+      }
+    },
+    "provider": {
+      "type": "string",
+      "title": "Provider",
+      "enum": ["Google", "Microsoft", "Internal"],
+      "x-ui": {
+        "widget": "select",
+        "className": "w-full border rounded-md px-3 py-2"
+      }
+    }
+  },
+  "required": ["client_id", "client_secret", "discovery_url"]
+}
