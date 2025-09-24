@@ -9,6 +9,15 @@ export default function SchemaForm({ schema, onSubmit }) {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  const handleCheckboxChange = (name, value) => {
+    const currentValues = formData[name] || [];
+    const newValues = currentValues.includes(value)
+      ? currentValues.filter((v) => v !== value) // uncheck → remove
+      : [...currentValues, value]; // check → add
+
+    setFormData({ ...formData, [name]: newValues });
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log("Form submitted:", formData);
@@ -25,6 +34,36 @@ export default function SchemaForm({ schema, onSubmit }) {
       {Object.entries(schema.properties).map(([key, field]) => {
         const ui = field["x-ui"] || {};
 
+        // ✅ Handle checkboxes for arrays
+        if (ui.widget === "checkboxes" && field.items?.enum) {
+          return (
+            <div key={key} className="mb-4">
+              <label className="block text-sm font-medium mb-1">
+                {field.title}
+                {schema.required?.includes(key) && (
+                  <span className="text-red-500 ml-1">*</span>
+                )}
+              </label>
+              <div className="space-y-2">
+                {field.items.enum.map((opt) => (
+                  <label key={opt} className="flex items-center space-x-2">
+                    <input
+                      type="checkbox"
+                      name={key}
+                      value={opt}
+                      checked={(formData[key] || []).includes(opt)}
+                      onChange={() => handleCheckboxChange(key, opt)}
+                      className="h-4 w-4"
+                    />
+                    <span>{opt}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          );
+        }
+
+        // ✅ Handle select dropdowns
         if (ui.widget === "select") {
           return (
             <div key={key} className="mb-4">
@@ -52,6 +91,7 @@ export default function SchemaForm({ schema, onSubmit }) {
           );
         }
 
+        // ✅ Default → text input
         return (
           <div key={key} className="mb-4">
             <label className="block text-sm font-medium mb-1">

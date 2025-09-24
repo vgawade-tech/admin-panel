@@ -68,7 +68,7 @@ export default function Sidebar() {
 
           {/* System Config */}
           <li>
-            <Link to="/system" className="flex flex-col items-center px-2 py-3">
+            <Link to="/ManageDocument" className="flex flex-col items-center px-2 py-3">
               <Settings size={22} />
               <span className="text-xs mt-1 text-center">System</span>
             </Link>
@@ -77,55 +77,33 @@ export default function Sidebar() {
           {/* VAC Config */}
           <li>
             <Link
-              to="/VACconfig"
+              to="/VacConfig"
               className="flex flex-col items-center px-2 py-3"
             >
               <Workflow size={22} />
-              <span className="text-xs mt-1 text-center">VAC Config</span>
+              <span className="text-xs mt-1 text-center">VAC Managment </span>
             </Link>
           </li>
 
-          {/* Request Config */}
-          {/* <li>
-            <Link
-              to="/request"
-              className="flex flex-col items-center px-2 py-3"
-            >
-              <FileText size={22} />
-              <span className="text-xs mt-1 text-center">Request Config</span>
-            </Link>
-          </li> */}
-
-          {/* Developer
+        
           <li>
             <Link
-              to="/developer"
-              className="flex flex-col items-center px-2 py-3"
-            >
-              <Code2 size={22} />
-              <span className="text-xs mt-1 text-center">Developer</span>
-            </Link>
-          </li> */}
-
-          {/* Country */}
-          <li>
-            <Link
-              to="/country"
+              to="/LookUpManagement"
               className="flex flex-col items-center px-2 py-3"
             >
               <MapPinned size={22} />
-              <span className="text-xs mt-1 text-center">Country</span>
+              <span className="text-xs mt-1 text-center">LookUpManagement</span>
             </Link>
           </li>
 
           {/* Document */}
           <li>
             <Link
-              to="/document"
+              to="/visaCountry"
               className="flex flex-col items-center px-2 py-3"
             >
               <FileUser size={22} />
-              <span className="text-xs mt-1 text-center">Document</span>
+              <span className="text-xs mt-1 text-center">VisaConfig</span>
             </Link>
           </li>
         </ul>

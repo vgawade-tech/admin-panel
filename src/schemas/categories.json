@@ -1,0 +1,39 @@
+{
+  "title": "Document Category",
+  "type": "object",
+  "required": ["code", "name"],
+  "properties": {
+    "code": {
+      "type": "string",
+      "title": " Code",
+      "pattern": "^CAT[0-9]{4}$",
+      "x-ui": {
+        "widget": "text",
+        "placeholder": "code (e.g., CAT0001)",
+        "className": "w-full border rounded-md px-3 py-2 bg-gray-100 cursor-not-allowed",
+        "readonly": true
+      }
+    },
+    "name": {
+      "type": "string",
+      "title": " Name",
+      "minLength": 2,
+      "x-ui": {
+        "widget": "text",
+        "placeholder": "Enter document category name",
+        "className": "w-full border rounded-md px-3 py-2"
+      }
+    },
+  
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": ["Active", "Inactive"],
+      "default": "Active",
+      "x-ui": {
+        "widget": "select",
+        "className": "w-full border rounded-md px-3 py-2"
+      }
+    }
+  }
+}

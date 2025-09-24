@@ -1,0 +1,50 @@
+{
+  "title": "Document",
+  "type": "object",
+  "required": ["itemCode", "name"],
+  "properties": {
+
+    "name": {
+      "type": "string",
+      "title": "Name",
+      "minLength": 2,
+      "x-ui": {
+        "widget": "text",
+        "placeholder": "Enter item name",
+        "className": "w-full border rounded-md px-3 py-2"
+      }
+    },
+    "categories": {
+      "type": "array",
+      "title": "Categories",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Identity",
+          "Financial",
+          "Address",
+          "Travel",
+          "Employment",
+          "Education",
+          "Medical",
+          "Other"
+        ]
+      },
+      "uniqueItems": true,
+      "x-ui": {
+        "widget": "checkboxes",
+        "className": "grid grid-cols-2 gap-2"
+      }
+    },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": ["Active", "Inactive"],
+      "default": "Active",
+      "x-ui": {
+        "widget": "select",
+        "className": "w-full border rounded-md px-3 py-2"
+      }
+    }
+  }
+}

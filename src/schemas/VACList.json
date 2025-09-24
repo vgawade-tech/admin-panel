@@ -1,0 +1,116 @@
+{
+  "title": "on use in your code ",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "title": "Type",
+      "enum": ["VAC", "EMBC"],
+      "x-ui": {
+        "widget": "select",
+        "className": "w-full border rounded-md px-3 py-2"
+      }
+    },
+"status": {
+  "type": "string",
+  "title": "Status",
+  "default": "Active",
+  "enum": ["Active", "Inactive"],
+  "x-ui": { 
+    "widget": "select",
+    "className": "w-full border rounded-md px-3 py-2" 
+  } 
+},
+    "country": {
+      "type": "string",
+      "title": "Country",
+      "x-ui": {
+        "widget": "select",
+        "placeholder": "Select country",
+        "className": "w-full border rounded-md px-3 py-2"
+      }
+    },
+    "state": {
+      "type": "string",
+      "title": "State",
+      "x-ui": {
+        "widget": "text",
+        "placeholder": "Enter state",
+        "className": "w-full border rounded-md px-3 py-2"
+      }
+    },
+    "city": {
+      "type": "string",
+      "title": "City",
+      "x-ui": {
+        "widget": "text",
+        "placeholder": "Enter city",
+        "className": "w-full border rounded-md px-3 py-2"
+      }
+    },
+    "pincode": {
+      "type": "string",
+      "title": "Pincode",
+      "x-ui": {
+        "widget": "text",
+        "placeholder": "Enter pincode",
+        "className": "w-full border rounded-md px-3 py-2"
+      }
+    },
+    "address_line1": {
+      "type": "string",
+      "title": "Address Line 1",
+      "x-ui": {
+        "widget": "text",
+        "placeholder": "Enter address",
+        "className": "w-full border rounded-md px-3 py-2"
+      }
+    },
+    "address_line2": {
+      "type": "string",
+      "title": "Address Line 2",
+      "x-ui": {
+        "widget": "text",
+        "placeholder": "Enter address",
+        "className": "w-full border rounded-md px-3 py-2"
+      }
+    },
+    "mapUrl": {
+      "type": "string",
+      "title": "Google Map URL",
+      "x-ui": {
+        "widget": "text",
+        "placeholder": "Paste Google Maps URL",
+        "className": "w-full border rounded-md px-3 py-2"
+      }
+    },
+    "latitude": {
+      "type": "string",
+      "title": "Latitude",
+      "x-ui": {
+        "widget": "text",
+        "placeholder": "Enter latitude",
+        "className": "w-full border rounded-md px-3 py-2"
+      }
+    },
+    "longitude": {
+      "type": "string",
+      "title": "Longitude",
+      "x-ui": {
+        "widget": "text",
+        "placeholder": "Enter longitude",
+        "className": "w-full border rounded-md px-3 py-2"
+      }
+    }
+
+  },
+  "required": [
+    "type",
+    "status",
+    "country",
+    "state",
+    "city",
+    "address_line1",
+    "mapUrl"
+  ]
+}

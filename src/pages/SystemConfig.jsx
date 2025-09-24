@@ -1,62 +1,128 @@
-// src/pages/SystemConfig.jsx
-import { useState } from "react";
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { Pencil, Trash2, Plus } from "lucide-react";
+import SideMenu from "../pages/DocumentCrude/SideMenu";
 
-// import your sub-components
-import EmbassyVac from "./system/EmbassyVac";
-import ProfilePage from "./system/ProfilePage";
-import ServicingCountry from "./system/ServicingCountry";
+const SystemConfig = () => {
+  const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState("all");
 
-export default function SystemConfig() {
-  const [activeComponent, setActiveComponent] = useState(null);
-
-  const menuItems = [
-    { name: "Embassy / VAC", key: "embassy" },
-    { name: "Profile", key: "profile" },
-    { name: "Servicing Country", key: "country" },
+  const documents = [
+    { code: "DOC001", name: "Passport", category: "Identity", status: "Active" },
+    { code: "DOC002", name: "Pan Card", category: "Financial", status: "Inactive" },
+    { code: "DOC003", name: "Aadhar Card", category: "Identity", status: "Active" },
   ];
 
-  const renderComponent = () => {
-    switch (activeComponent) {
-      case "embassy":
-        return <EmbassyVac />;
-      case "profile":
-        return <ProfilePage />;
-      case "country":
-        return <ServicingCountry />;
-      default:
-        return (
-          <div className="p-6 text-gray-500">
-            Please select an option from the left menu 👈
-          </div>
-        );
-    }
-  };
+  const filteredDocs = documents.filter((doc) => {
+    const matchesSearch =
+      doc.name.toLowerCase().includes(search.toLowerCase()) ||
+      doc.code.toLowerCase().includes(search.toLowerCase());
+
+    const matchesFilter =
+      filter === "all" ||
+      doc.category === filter ||
+      doc.status === filter;
+
+    return matchesSearch && matchesFilter;
+  });
 
   return (
-    <div className="p-6 ml-20">
-      <h1 className="text-2xl font-semibold mb-6">System Config</h1>
+    <div className="flex min-h-screen ml-10">
+      {/* Sidebar */}
+      <SideMenu />
 
-      <div className="flex">
-        {/* Left Menu */}
-        <div className="w-64 flex-shrink-0 border-r pr-4">
-          {menuItems.map((item, idx) => (
-            <button
-              key={idx}
-              onClick={() => setActiveComponent(item.key)}
-              className={`w-full text-left p-3 mb-2 rounded-lg transition
-                ${activeComponent === item.key ? "bg-gray-300" : "bg-gray-100 hover:bg-gray-200"}
-              `}
+      {/* Main Content */}
+      <div className="flex-1 p-6 space-y-6">
+        {/* Page Title */}
+        <div className="text-3xl font-bold">Document Management</div>
+
+        {/* Search + Filter + Add Button */}
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div className="flex gap-3 w-full md:w-2/3">
+            <input
+              type="text"
+              placeholder="Search by code or name..."
+              className="flex-1 border rounded-md px-3 py-2 focus:ring-2 focus:ring-blue-500"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+
+            <select
+              className="border rounded-md px-3 py-2"
+              value={filter}
+              onChange={(e) => setFilter(e.target.value)}
             >
-              {item.name}
-            </button>
-          ))}
+              <option value="all">All</option>
+              <option value="Identity">Identity</option>
+              <option value="Financial">Financial</option>
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+
+          <Link
+            to="/document/AddDocument"
+            className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700"
+          >
+            <Plus size={18} /> Add Document
+          </Link>
         </div>
 
-        {/* Right Content */}
-        <div className="flex-1 pl-6">
-          {renderComponent()}
+        {/* Document Table */}
+        <div className="bg-white shadow-md rounded-lg overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead>
+                <tr className="bg-gray-100 text-left">
+                  <th className="p-3">Code</th>
+                  <th className="p-3">Name</th>
+                  <th className="p-3">Category</th>
+                  <th className="p-3">Status</th>
+                  <th className="p-3">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredDocs.map((doc, index) => (
+                  <tr key={index} className="hover:bg-gray-50">
+                    <td className="p-3">{doc.code}</td>
+                    <td className="p-3">{doc.name}</td>
+                    <td className="p-3">{doc.category}</td>
+                    <td className="p-3">
+                      <span
+                        className={`px-2 py-1 rounded-full text-xs ${
+                          doc.status === "Active"
+                            ? "bg-green-100 text-green-700"
+                            : "bg-red-100 text-red-700"
+                        }`}
+                      >
+                        {doc.status}
+                      </span>
+                    </td>
+                    <td className="p-3 flex gap-3">
+                      <button className="text-blue-600 hover:text-blue-800">
+                        <Pencil size={18} />
+                      </button>
+                      <button className="text-red-600 hover:text-red-800">
+                        <Trash2 size={18} />
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+
+                {filteredDocs.length === 0 && (
+                  <tr>
+                    <td colSpan={5} className="text-center p-4 text-gray-500">
+                      No documents found
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
   );
-}
+};
+
+export default SystemConfig;
